@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Fruit Ninja — Hand Tracking</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hidden camera feed used only as an input source for MediaPipe -->
+  <video id="webcam" autoplay playsinline muted></video>
+
+  <!-- Everything visible is drawn on this single canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ================= MAIN MENU ================= -->
+  <section id="menu-screen" class="overlay">
+    <div class="menu-panel">
+      <h1 class="game-title">FRUIT NINJA wala wala<span>HAND TRACKING</span></h1>
+
+      <div class="menu-buttons">
+        <button id="btn-start" class="menu-btn primary">Start Game</button>
+        <button id="btn-instructions" class="menu-btn">Instructions</button>
+        <button id="btn-highscore" class="menu-btn">High Score</button>
+      </div>
+
+      <div class="menu-toggles">
+        <button id="btn-fullscreen" class="icon-btn" title="Toggle Fullscreen">⛶</button>
+        <button id="btn-camera" class="icon-btn" title="Toggle Camera Preview">🎥</button>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound">🔊</button>
+      </div>
+
+      <p id="camera-status" class="camera-status">Requesting camera access…</p>
+    </div>
+  </section>
+
+  <!-- ================= INSTRUCTIONS ================= -->
+  <section id="instructions-screen" class="overlay hidden">
+    <div class="menu-panel">
+      <h2 class="panel-title">How To Play</h2>
+      <ul class="instructions-list">
+        <li>🖐️ Show one hand to the camera — your <b>index fingertip</b> is the sword.</li>
+        <li>🍉 Swipe through fruit to slice it. Chain slices quickly for combos.</li>
+        <li>💣 Do NOT slice bombs — they end the game instantly.</li>
+        <li>❤️ Missing a fruit costs a life. You have three.</li>
+        <li>⭐ Slice power-up icons for temporary bonuses.</li>
+        <li>🚀 The game gets faster and busier the longer you survive.</li>
+      </ul>
+      <button id="btn-instructions-back" class="menu-btn primary">Back</button>
+    </div>
+  </section>
+
+  <!-- ================= HIGH SCORE ================= -->
+  <section id="highscore-screen" class="overlay hidden">
+    <div class="menu-panel">
+      <h2 class="panel-title">Best Score</h2>
+      <div id="highscore-value" class="highscore-value">0</div>
+      <button id="btn-highscore-back" class="menu-btn primary">Back</button>
+    </div>
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+  <div id="countdown-overlay" class="countdown-overlay hidden">
+    <div id="countdown-text" class="countdown-text">3</div>
+  </div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-score">
+      <span class="hud-label">Score</span>
+      <span id="hud-score-value" class="hud-score-value">0</span>
+    </div>
+    <div id="hud-lives" class="hud-lives">
+      <span class="life">❤️</span><span class="life">❤️</span><span class="life">❤️</span>
+    </div>
+    <div id="hud-powerup" class="hud-powerup hidden"></div>
+  </div>
+
+  <!-- ================= GAME OVER ================= -->
+  <section id="gameover-screen" class="overlay hidden">
+    <div class="menu-panel gameover-panel">
+      <h1 class="gameover-title">GAME OVER</h1>
+      <div class="gameover-stats">
+        <div class="stat-row"><span>Final Score</span><span id="final-score">0</span></div>
+        <div class="stat-row"><span>Highest Combo</span><span id="final-combo">—</span></div>
+        <div class="stat-row"><span>Best Score</span><span id="final-best">0</span></div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-restart" class="menu-btn primary">Play Again</button>
+        <button id="btn-menu" class="menu-btn">Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FATAL ERROR ================= -->
+  <section id="error-screen" class="overlay hidden">
+    <div class="menu-panel">
+      <h2 class="panel-title">⚠ Something Went Wrong</h2>
+      <p id="error-message" class="error-message"></p>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
